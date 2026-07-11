@@ -157,13 +157,14 @@ details.corrige[open] summary::before{content:"▾ ";}
 #calc-out .big{font-family:var(--serif);font-size:1.5rem;color:var(--bleu);font-weight:700;display:block;margin:.2rem 0}
 
 /* ---------- FLASHCARDS ---------- */
-.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1rem 0}
-.fc{perspective:900px;height:130px;cursor:pointer}
-.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0;align-items:stretch}
+.fc{perspective:1200px;cursor:pointer}
+.fc-in{display:grid;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
-.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.8rem;font-size:.88rem}
-.fc-f{background:var(--bleu);color:#fff;font-weight:700;font-size:1rem}
-.fc-b{background:var(--bleu-clair);color:var(--bleu-fonce);transform:rotateY(180deg);border:2px solid var(--bleu);line-height:1.35}
+.fc-f,.fc-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem .9rem;font-size:.84rem;overflow-wrap:anywhere;hyphens:auto}
+.fc-f{background:var(--bleu);color:#fff;font-weight:700;font-size:1.05rem}
+.fc-b{background:var(--bleu-clair);color:var(--bleu-fonce);transform:rotateY(180deg);border:2px solid var(--bleu);line-height:1.4}
+.fc-b span{display:block}
 
 /* ---------- SCORE ---------- */
 #score-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bleu-fonce);color:#fff;padding:.6rem 1.2rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;z-index:60;box-shadow:0 -2px 12px rgba(0,0,0,.18)}
@@ -882,17 +883,17 @@ declare(1);
 
 /* ============ FLASHCARDS ============ */
 const FC = [
-  ["Souche","Ensemble des descendants issus de l'isolement d'<b>une seule colonie</b>. C'est le matériel de travail du microbiologiste. <i>Strain</i> en anglais."],
-  ["Culture pure","Population dans laquelle tous les individus appartiennent à la <b>même espèce</b> et sont issus d'un <b>même clone</b>."],
-  ["Clone","Ensemble de cellules <b>génétiquement identiques</b>, issues d'une cellule mère unique par divisions successives."],
-  ["Colonie","Amas <b>visible à l'œil nu</b> sur milieu solide, formé par la multiplication sur place d'une cellule unique. Ordre de 10⁸–10⁹ cellules."],
-  ["Asepsie","Ensemble des mesures visant à <b>empêcher l'apport</b> de microorganismes. À distinguer de l'antisepsie (détruire ceux déjà présents sur un tissu vivant)."]
+  ["Souche","Descendants issus de l'isolement d'<b>une seule colonie</b>. Le matériel de travail du microbiologiste.<br><i>Strain</i> en anglais."],
+  ["Culture pure","Population dont tous les individus sont de la <b>même espèce</b> et issus d'un <b>même clone</b>."],
+  ["Clone","Cellules <b>génétiquement identiques</b>, issues d'une cellule mère unique par divisions successives."],
+  ["Colonie","Amas <b>visible à l'œil nu</b> sur milieu solide, né de la multiplication sur place d'une cellule unique.<br>10⁸–10⁹ cellules."],
+  ["Asepsie","Mesures visant à <b>empêcher l'apport</b> de microorganismes.<br>≠ antisepsie : détruire ceux déjà présents sur un tissu vivant."]
 ];
 (function(){
   const box = document.getElementById('flash');
   FC.forEach(([f,b])=>{
     const d = document.createElement('div'); d.className='fc';
-    d.innerHTML = `<div class="fc-in"><div class="fc-f">${f}</div><div class="fc-b">${b}</div></div>`;
+    d.innerHTML = `<div class="fc-in"><div class="fc-f"><span>${f}</span></div><div class="fc-b"><span>${b}</span></div></div>`;
     d.onclick = ()=> d.classList.toggle('flip');
     box.appendChild(d);
   });
