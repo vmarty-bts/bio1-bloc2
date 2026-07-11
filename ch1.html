@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.1 – Le monde microbien | BTS BioRP</title>
+<style>
+:root{
+  --bleu:#1A478A; --bleu-clair:#E8EFF7; --bleu-fonce:#0F2C58;
+  --vert:#1E6B3C; --vert-clair:#E6F2EA;
+  --rouge:#B3261E; --rouge-clair:#FBEAE9;
+  --ambre:#8A5A00; --ambre-clair:#FDF3E0;
+  --gris:#5A6472; --gris-clair:#F4F6F8; --bord:#D8DEE6;
+  --radius:10px;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:#1B222C;background:#fff;line-height:1.6;font-size:17px}
+
+/* ---------- EN-TETE ---------- */
+header{background:linear-gradient(135deg,var(--bleu-fonce),var(--bleu));color:#fff;padding:2.2rem 1.2rem 1.6rem}
+.wrap{max-width:900px;margin:0 auto}
+header .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600}
+header h1{font-family:var(--serif);font-size:2rem;margin:.4rem 0 .5rem;line-height:1.2}
+header p{opacity:.9;font-size:.95rem;max-width:60ch}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--bord);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav ul{display:flex;gap:.2rem;list-style:none;max-width:900px;margin:0 auto;padding:.5rem .8rem;white-space:nowrap}
+nav a{color:var(--gris);text-decoration:none;font-size:.85rem;font-weight:600;padding:.4rem .7rem;border-radius:6px;display:block}
+nav a:hover{background:var(--bleu-clair);color:var(--bleu)}
+
+main{max-width:900px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+section{margin:3rem 0;scroll-margin-top:60px}
+h2{font-family:var(--serif);font-size:1.55rem;color:var(--bleu-fonce);border-bottom:3px solid var(--bleu);padding-bottom:.4rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+h2 .num{background:var(--bleu);color:#fff;font-family:var(--sans);font-size:.9rem;width:1.8rem;height:1.8rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+h3{font-size:1.08rem;color:var(--bleu-fonce);margin:1.6rem 0 .6rem}
+p{margin:.7rem 0}
+ul,ol{margin:.7rem 0 .7rem 1.3rem}
+li{margin:.35rem 0}
+em{color:var(--bleu-fonce)}
+.sci{font-style:italic}
+
+/* ---------- ENCADRES ---------- */
+.box{border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0;border-left:5px solid}
+.box .label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.4rem;display:block}
+.essentiel{background:var(--vert-clair);border-color:var(--vert)}
+.essentiel .label{color:var(--vert)}
+.alerte{background:var(--rouge-clair);border-color:var(--rouge)}
+.alerte .label{color:var(--rouge)}
+.note{background:var(--ambre-clair);border-color:var(--ambre)}
+.note .label{color:var(--ambre)}
+.rappel{background:var(--bleu-clair);border-color:var(--bleu)}
+.rappel .label{color:var(--bleu)}
+
+/* ---------- ACTIVITE ---------- */
+.activite{border:2px solid var(--bord);border-radius:var(--radius);margin:1.8rem 0;overflow:hidden}
+.activite > h3{background:var(--gris-clair);margin:0;padding:.8rem 1.1rem;font-size:1rem;border-bottom:1px solid var(--bord);display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.activite > h3 .tag{font-size:.68rem;background:var(--bleu);color:#fff;padding:.18rem .5rem;border-radius:20px;letter-spacing:.05em;font-weight:700;flex:0 0 auto}
+.act-body{padding:1.1rem}
+
+/* ---------- CARTES DEPLIABLES ---------- */
+details.carte{border:1px solid var(--bord);border-radius:8px;margin:.5rem 0;background:#fff}
+details.carte[open]{border-color:var(--bleu)}
+details.carte summary{cursor:pointer;padding:.75rem 1rem;font-weight:600;color:var(--bleu-fonce);list-style:none;display:flex;align-items:center;gap:.6rem}
+details.carte summary::-webkit-details-marker{display:none}
+details.carte summary::before{content:"+";font-size:1.2rem;color:var(--bleu);width:1rem;flex:0 0 auto}
+details.carte[open] summary::before{content:"−"}
+details.carte summary:hover{background:var(--bleu-clair)}
+.carte-contenu{padding:0 1rem 1rem 2.6rem;font-size:.96rem;color:#333}
+
+/* ---------- MATRICE ---------- */
+.matrice{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
+.matrice th{background:var(--bleu);color:#fff;text-align:left;padding:.6rem .7rem;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.matrice td{padding:.65rem .7rem;border-bottom:1px solid var(--bord);vertical-align:top}
+.matrice tr:nth-child(even) td{background:var(--gris-clair)}
+.matrice td:first-child{font-weight:600;color:var(--bleu-fonce)}
+.matrice td:last-child{color:var(--vert);font-weight:600}
+.scroll-x{overflow-x:auto}
+
+/* ---------- QUESTIONS ---------- */
+.q{margin:1.1rem 0;padding-bottom:1.1rem;border-bottom:1px dashed var(--bord)}
+.q:last-child{border-bottom:none;padding-bottom:0}
+.q-txt{font-weight:600;margin-bottom:.6rem;display:flex;gap:.5rem}
+.q-txt .qn{color:var(--bleu);flex:0 0 auto}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+button.opt{font-family:inherit;font-size:.92rem;padding:.45rem 1rem;border:2px solid var(--bord);background:#fff;border-radius:20px;cursor:pointer;transition:.15s;color:#333}
+button.opt:hover{border-color:var(--bleu);background:var(--bleu-clair)}
+button.opt.juste{background:var(--vert-clair);border-color:var(--vert);color:var(--vert);font-weight:700}
+button.opt.faux{background:var(--rouge-clair);border-color:var(--rouge);color:var(--rouge);text-decoration:line-through}
+button.opt:disabled{cursor:default}
+.feedback{display:none;margin-top:.6rem;padding:.7rem .9rem;border-radius:8px;font-size:.92rem;background:var(--gris-clair);border-left:4px solid var(--gris)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--vert-clair);border-color:var(--vert)}
+.feedback.ko{background:var(--rouge-clair);border-color:var(--rouge)}
+.feedback b{display:block;margin-bottom:.2rem}
+
+select.sel{font-family:inherit;font-size:.92rem;padding:.4rem .6rem;border:2px solid var(--bord);border-radius:6px;background:#fff;color:#333;max-width:100%}
+select.sel.juste{border-color:var(--vert);background:var(--vert-clair);color:var(--vert);font-weight:600}
+select.sel.faux{border-color:var(--rouge);background:var(--rouge-clair);color:var(--rouge)}
+
+input.txt{font-family:inherit;font-size:.92rem;padding:.4rem .6rem;border:2px solid var(--bord);border-radius:6px;width:100%;max-width:340px}
+input.txt.juste{border-color:var(--vert);background:var(--vert-clair)}
+input.txt.faux{border-color:var(--rouge);background:var(--rouge-clair)}
+
+/* ---------- BOUTONS ---------- */
+button.btn{font-family:inherit;font-size:.9rem;font-weight:600;padding:.55rem 1.2rem;border:none;border-radius:8px;cursor:pointer;background:var(--bleu);color:#fff;transition:.15s}
+button.btn:hover{background:var(--bleu-fonce)}
+button.btn.ghost{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+button.btn.ghost:hover{background:var(--bleu-clair)}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
+/* ---------- CORRIGE MASQUE ---------- */
+details.corrige{margin-top:.8rem;border:1px dashed var(--vert);border-radius:8px;background:var(--vert-clair)}
+details.corrige summary{cursor:pointer;padding:.55rem .9rem;font-weight:700;color:var(--vert);font-size:.88rem;list-style:none}
+details.corrige summary::-webkit-details-marker{display:none}
+details.corrige summary::before{content:"▸ ";}
+details.corrige[open] summary::before{content:"▾ ";}
+.corrige-txt{padding:0 .9rem .9rem;font-size:.93rem}
+
+/* ---------- SVG ---------- */
+.fig{margin:1.4rem 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--gris);margin-top:.5rem;font-style:italic}
+
+/* echelle interactive */
+.echelle-item{cursor:pointer}
+.echelle-item rect,.echelle-item circle{transition:.15s}
+.echelle-item:hover rect{opacity:.75}
+#echelle-info{background:var(--bleu-clair);border-radius:8px;padding:.8rem 1rem;margin-top:.8rem;font-size:.92rem;min-height:3.2rem;border-left:4px solid var(--bleu);text-align:left}
+
+/* triangle */
+.tri-cote{cursor:pointer;transition:.2s}
+.tri-cote:hover{stroke-width:9}
+.tri-cote.coupe{stroke-dasharray:8 8;opacity:.28}
+#tri-info{background:var(--gris-clair);border-radius:8px;padding:.8rem 1rem;margin-top:.8rem;font-size:.92rem;min-height:3.6rem;border-left:4px solid var(--gris);text-align:left}
+#tri-info.win{background:var(--vert-clair);border-color:var(--vert)}
+
+/* ---------- CHECKLIST ---------- */
+.checklist{list-style:none;margin-left:0}
+.checklist li{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;font-size:.95rem}
+.checklist input[type=checkbox]{width:1.15rem;height:1.15rem;margin-top:.18rem;accent-color:var(--vert);flex:0 0 auto;cursor:pointer}
+.checklist label{cursor:pointer}
+.checklist input:checked + label{color:var(--gris);text-decoration:line-through}
+.cl-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.cl-col > div{background:var(--gris-clair);border-radius:8px;padding:.9rem 1rem}
+.cl-col h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu);margin-bottom:.5rem}
+
+/* ---------- CALCULATEUR ---------- */
+.calc{background:var(--gris-clair);border-radius:var(--radius);padding:1rem 1.2rem}
+.calc-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end}
+.calc-f{flex:1 1 130px}
+.calc-f label{display:block;font-size:.78rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.calc-f input{width:100%;font-family:inherit;font-size:1rem;padding:.45rem .6rem;border:2px solid var(--bord);border-radius:6px}
+#calc-out{margin-top:1rem;background:#fff;border:2px solid var(--bleu);border-radius:8px;padding:.9rem 1.1rem;font-size:.95rem}
+#calc-out .big{font-family:var(--serif);font-size:1.5rem;color:var(--bleu);font-weight:700;display:block;margin:.2rem 0}
+
+/* ---------- FLASHCARDS ---------- */
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1rem 0}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.8rem;font-size:.88rem}
+.fc-f{background:var(--bleu);color:#fff;font-weight:700;font-size:1rem}
+.fc-b{background:var(--bleu-clair);color:var(--bleu-fonce);transform:rotateY(180deg);border:2px solid var(--bleu);line-height:1.35}
+
+/* ---------- SCORE ---------- */
+#score-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bleu-fonce);color:#fff;padding:.6rem 1.2rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;z-index:60;box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+#score-bar .prog{flex:1;height:7px;background:rgba(255,255,255,.22);border-radius:4px;margin:0 1rem;max-width:340px;overflow:hidden}
+#score-bar .prog i{display:block;height:100%;width:0;background:#5FD08A;transition:width .35s;border-radius:4px}
+#score-bar b{font-variant-numeric:tabular-nums}
+body{padding-bottom:3.4rem}
+
+/* ---------- MEMO ---------- */
+.memo{border:3px double var(--bleu);border-radius:var(--radius);padding:1.4rem;background:#fff}
+.memo h3{margin-top:0;text-align:center;font-family:var(--serif);font-size:1.25rem}
+.memo .regle{margin:1rem 0;padding-left:1rem;border-left:4px solid var(--vert)}
+.memo .regle b{color:var(--vert-clair);background:var(--vert);padding:.1rem .45rem;border-radius:4px;font-size:.82rem;letter-spacing:.04em}
+
+footer{border-top:1px solid var(--bord);margin-top:3rem;padding-top:1.2rem;font-size:.82rem;color:var(--gris);text-align:center}
+
+@media print{
+  nav,#score-bar,.activite,button,details.corrige{display:none!important}
+  body{padding-bottom:0;font-size:12pt}
+  header{background:none;color:#000;border-bottom:2px solid #000}
+  header h1{color:#000}
+  section{page-break-inside:avoid}
+}
+@media(max-width:600px){
+  header h1{font-size:1.55rem}
+  h2{font-size:1.3rem}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">BTS Biotechnologies · Microbiologie · Bio 1</div>
+    <h1>Chapitre 1 — Le monde microbien</h1>
+    <p>Caractéristiques, contraintes d'étude, contamination et culture pure. Cette page complète le cours papier : elle en donne l'essentiel et les exercices d'entraînement.</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#objectifs">Objectifs</a></li>
+    <li><a href="#matrice">La matrice</a></li>
+    <li><a href="#taille">Taille &amp; observation</a></li>
+    <li><a href="#contamination">Contamination</a></li>
+    <li><a href="#culture">Culture pure</a></li>
+    <li><a href="#taxo">Taxonomie</a></li>
+    <li><a href="#quiz">Quiz final</a></li>
+    <li><a href="#memo">Mémo</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ================= OBJECTIFS ================= -->
+<section id="objectifs">
+  <h2><span class="num">0</span>Ce qu'il faut savoir faire</h2>
+
+  <div class="box essentiel">
+    <span class="label">L'essentiel à retenir — 3 phrases</span>
+    <p><b>1.</b> Les microorganismes sont invisibles, légers, omniprésents, mélangés et peu différenciés : chacune de ces caractéristiques impose une contrainte technique au laboratoire.</p>
+    <p><b>2.</b> On n'étudie jamais une cellule, on étudie une <b>culture pure</b> — obtenue par <b>isolement</b> puis <b>amplification</b>.</p>
+    <p><b>3.</b> Tant que la preuve du contraire n'est pas faite, tout microorganisme est considéré comme <b>pathogène</b>, et toute surface comme <b>contaminée</b>.</p>
+  </div>
+
+  <p>À la fin du chapitre, tu dois être capable de :</p>
+  <ul>
+    <li>relier chaque caractéristique des microorganismes à la contrainte de laboratoire qu'elle génère et à la réponse technique correspondante ;</li>
+    <li>identifier source, vecteur et cible dans une situation de contamination, et proposer une mesure de rupture ;</li>
+    <li>justifier pourquoi une culture pure est le seul matériel de travail exploitable ;</li>
+    <li>écrire correctement un nom d'espèce bactérienne selon la nomenclature binominale ;</li>
+    <li>choisir l'instrument d'observation adapté à un microorganisme donné.</li>
+  </ul>
+
+  <div class="box note">
+    <span class="label">Avant de commencer — auto-diagnostic</span>
+    <p>Réponds aux 4 affirmations ci-dessous <b>sans relire le cours</b>. Peu importe le score : c'est un point de départ.</p>
+  </div>
+
+  <div class="activite">
+    <h3>Activité 1 — Vrai / Faux justifié <span class="tag">4 items</span></h3>
+    <div class="act-body" id="vf"></div>
+  </div>
+</section>
+
+<!-- ================= MATRICE ================= -->
+<section id="matrice">
+  <h2><span class="num">1</span>La matrice du microbiologiste</h2>
+
+  <p>Tout le chapitre tient dans une seule logique, qu'il faut savoir dérouler dans les deux sens :</p>
+
+  <div class="box rappel">
+    <span class="label">Le raisonnement</span>
+    <p style="text-align:center;font-size:1.05rem;font-weight:600;color:var(--bleu-fonce)">
+      Caractéristique du microorganisme &nbsp;→&nbsp; Contrainte pour l'étudier &nbsp;→&nbsp; Réponse technique au labo
+    </p>
+  </div>
+
+  <div class="scroll-x">
+  <table class="matrice">
+    <thead><tr><th>Caractéristique</th><th>Contrainte générée</th><th>Réponse technique</th></tr></thead>
+    <tbody>
+      <tr><td>Taille microscopique</td><td>Invisible et insaisissable individuellement</td><td>Cultiver pour amplifier · observer au microscope</td></tr>
+      <tr><td>Légèreté extrême<br><span style="font-weight:400;color:var(--gris);font-size:.85em">(≈10⁻¹⁵ kg pour <i>E. coli</i>)</span></td><td>Dissémination par l'air et l'eau, aérosols</td><td>Travail en zone stérile · bec Bunsen · PSM</td></tr>
+      <tr><td>Omniprésence</td><td>Toute surface, tout milieu est contaminé a priori</td><td>Stérilisation systématique · asepsie</td></tr>
+      <tr><td>Multiplication rapide</td><td>Un seul contaminant devient une population en une nuit</td><td>Maîtrise des délais · chaîne du froid · contrôles</td></tr>
+      <tr><td>Vie en communautés mixtes</td><td>On ne peut rien conclure sur un mélange</td><td>Isolement sur gélose → culture pure</td></tr>
+      <tr><td>Organisation rudimentaire</td><td>La morphologie ne suffit pas à identifier</td><td>Tests biochimiques, génétiques, antigéniques</td></tr>
+      <tr><td>Risque pathogène</td><td>Danger pour le manipulateur et l'environnement</td><td>Principe de précaution · niveaux de sécurité</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box alerte">
+    <span class="label">Piège classique</span>
+    <p>Ne confonds pas la <b>caractéristique</b> (une propriété du microorganisme) et la <b>contrainte</b> (une conséquence pour toi, au labo). « Les bactéries sont petites » est une caractéristique. « Je dois les cultiver pour les voir » est la contrainte. Une question d'examen demande presque toujours la seconde.</p>
+  </div>
+
+  <div class="activite">
+    <h3>Activité 2 — Spot the problem <span class="tag">6 situations</span></h3>
+    <div class="act-body">
+      <p style="margin-top:0">Pour chaque situation observée au laboratoire, désigne la caractéristique en cause.</p>
+      <div id="spot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAILLE ================= -->
+<section id="taille">
+  <h2><span class="num">2</span>Taille et moyen d'observation</h2>
+
+  <p>La taille ne décide pas seulement de la visibilité : elle décide de <b>l'instrument</b>. Le critère est la <b>limite de résolution</b>, c'est-à-dire la plus petite distance entre deux points encore distinguables.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Échelle logarithmique des tailles du vivant">
+      <!-- axe -->
+      <line x1="50" y1="200" x2="790" y2="200" stroke="#1A478A" stroke-width="2.5"/>
+      <polygon points="790,200 780,195 780,205" fill="#1A478A"/>
+
+      <!-- graduations -->
+      <g font-size="11" fill="#5A6472" font-family="'Segoe UI',sans-serif" text-anchor="middle">
+        <line x1="90"  y1="195" x2="90"  y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="90"  y="224">0,1 nm</text>
+        <line x1="230" y1="195" x2="230" y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="230" y="224">10 nm</text>
+        <line x1="370" y1="195" x2="370" y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="370" y="224">100 nm</text>
+        <line x1="510" y1="195" x2="510" y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="510" y="224">1 µm</text>
+        <line x1="650" y1="195" x2="650" y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="650" y="224">10 µm</text>
+        <line x1="770" y1="195" x2="770" y2="207" stroke="#5A6472" stroke-width="1.5"/><text x="770" y="224">100 µm</text>
+      </g>
+      <text x="420" y="248" font-size="12" fill="#5A6472" font-family="'Segoe UI',sans-serif" text-anchor="middle" font-style="italic">échelle logarithmique</text>
+
+      <!-- limites de resolution -->
+      <line x1="118" y1="60" x2="118" y2="200" stroke="#B3261E" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="122" y="72" font-size="10.5" fill="#B3261E" font-family="'Segoe UI',sans-serif" font-weight="600">résolution MET ≈ 0,2 nm</text>
+
+      <line x1="440" y1="90" x2="440" y2="200" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="444" y="102" font-size="10.5" fill="#8A5A00" font-family="'Segoe UI',sans-serif" font-weight="600">résolution MO ≈ 0,2 µm</text>
+
+      <line x1="705" y1="120" x2="705" y2="200" stroke="#1E6B3C" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="701" y="132" font-size="10.5" fill="#1E6B3C" font-family="'Segoe UI',sans-serif" font-weight="600" text-anchor="end">résolution œil nu ≈ 40 µm</text>
+
+      <!-- objets -->
+      <g class="echelle-item" data-k="atome"><rect x="80" y="160" width="22" height="26" rx="3" fill="#1A478A"/><text x="91" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle">atome</text></g>
+      <g class="echelle-item" data-k="prot"><rect x="195" y="160" width="30" height="26" rx="3" fill="#2F63AE"/><text x="210" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle">protéine</text></g>
+      <g class="echelle-item" data-k="virus"><rect x="300" y="160" width="70" height="26" rx="3" fill="#B3261E"/><text x="335" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle">virus</text></g>
+      <g class="echelle-item" data-k="bact"><rect x="480" y="160" width="95" height="26" rx="3" fill="#8A5A00"/><text x="527" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle">bactérie</text></g>
+      <g class="echelle-item" data-k="lev"><rect x="590" y="160" width="70" height="26" rx="3" fill="#1E6B3C"/><text x="625" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle">levure</text></g>
+      <g class="echelle-item" data-k="euc"><rect x="640" y="160" width="120" height="26" rx="3" fill="#0F2C58"/><text x="700" y="152" font-size="10.5" fill="#1B222C" font-family="'Segoe UI',sans-serif" text-anchor="middle" opacity="0">cell. eucaryote</text></g>
+      <text x="700" y="180" font-size="10" fill="#fff" font-family="'Segoe UI',sans-serif" text-anchor="middle" pointer-events="none">cell. eucaryote</text>
+    </svg>
+    <figcaption>Clique sur un objet pour connaître sa taille et l'instrument requis.</figcaption>
+  </figure>
+  <div id="echelle-info">👆 Clique sur une barre de l'échelle.</div>
+
+  <h3>Ce qu'on observe, ce qu'on détecte</h3>
+  <p>Un microorganisme isolé ne se voit pas. Ce qu'on <b>détecte</b>, c'est toujours le <b>résultat de sa multiplication</b> :</p>
+  <ul>
+    <li>une <b>colonie</b> sur milieu solide — amas de 10⁸ à 10⁹ cellules, visible à l'œil nu vers 0,5–1 mm ;</li>
+    <li>un <b>trouble</b> ou un <b>voile</b> en milieu liquide ;</li>
+    <li>une <b>activité</b> : dégagement gazeux, virage d'un indicateur de pH, hémolyse, luminescence…</li>
+  </ul>
+
+  <div class="activite">
+    <h3>Activité 3 — Combien de temps pour voir une colonie ? <span class="tag">calcul</span></h3>
+    <div class="act-body">
+      <p style="margin-top:0">Une colonie devient visible vers <b>10⁸ cellules</b>. Elle part d'<b>une seule</b> cellule déposée sur la gélose. Combien de temps faut-il pour franchir ce seuil ?</p>
+      <div class="calc">
+        <div class="calc-row">
+          <div class="calc-f"><label>Cellules de départ N₀</label><input type="number" id="c-n0" value="1" min="1"></div>
+          <div class="calc-f"><label>Cellules visées N</label><input type="number" id="c-n" value="100000000" min="2"></div>
+          <div class="calc-f"><label>Temps de génération (min)</label><input type="number" id="c-g" value="20" min="1"></div>
+          <div class="calc-f" style="flex:0 0 auto"><button class="btn" id="c-go">Calculer</button></div>
+        </div>
+        <div id="calc-out">
+          <span style="font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:700">Résultat</span>
+          <span class="big" id="c-res">—</span>
+          <span id="c-det" style="color:var(--gris)"></span>
+        </div>
+      </div>
+      <details class="corrige">
+        <summary>Le raisonnement à savoir refaire</summary>
+        <div class="corrige-txt">
+          <p>Croissance exponentielle : <b>N = N₀ × 2ⁿ</b>, où <i>n</i> est le nombre de générations.</p>
+          <p>D'où <b>n = log₂(N / N₀) = log(N/N₀) / log 2</b>.</p>
+          <p>Pour N₀ = 1 et N = 10⁸ : n = log(10⁸)/log 2 = 8 / 0,301 ≈ <b>26,6 générations</b>.</p>
+          <p>Avec G = 20 min : t = 26,6 × 20 ≈ 532 min ≈ <b>8 h 50</b>. C'est exactement pourquoi on ensemence le soir et on lit le lendemain matin.</p>
+          <p class="sci" style="color:var(--rouge)">Attention : ce calcul suppose une phase exponentielle permanente. En réalité la phase de latence rallonge le délai, et la colonie entre en phase stationnaire quand les nutriments locaux s'épuisent. L'ordre de grandeur reste juste.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTAMINATION ================= -->
+<section id="contamination">
+  <h2><span class="num">3</span>La contamination</h2>
+
+  <details class="carte" open>
+    <summary>Les trois définitions à connaître au mot près</summary>
+    <div class="carte-contenu">
+      <p><b>Contamination</b> — présence <i>indésirable</i> d'une substance ou d'un microorganisme sur un matériel, dans un produit, un milieu ou un organisme, qui devient dès lors <b>contaminé</b>.</p>
+      <p><b>Contaminant</b> — la substance ou le microorganisme incriminé.</p>
+      <p><b>Infection</b> — cas particulier où la cible est l'homme <i>et</i> où la contamination s'exprime par une maladie. Une contamination n'est donc pas forcément une infection.</p>
+    </div>
+  </details>
+
+  <details class="carte">
+    <summary>Qu'est-ce qui fait une bonne source de contamination ?</summary>
+    <div class="carte-contenu">
+      <p>Deux facteurs se combinent :</p>
+      <ul>
+        <li><b>Le facteur quantité</b> — plus la charge microbienne est élevée, plus le risque est grand. Les produits polymicrobiens sont des sources privilégiées.</li>
+        <li><b>Le facteur milieu de multiplication</b> — un support riche en eau et en matière organique laisse le contaminant proliférer.</li>
+      </ul>
+      <p>Sources principales : <b>organisme humain ou animal</b> (riche en commensaux), <b>sol</b>, <b>cultures microbiennes</b>, <b>substances organiques non protégées</b>. Et tout matériel ayant été en contact avec l'une d'elles devient source à son tour.</p>
+    </div>
+  </details>
+
+  <details class="carte">
+    <summary>Vecteurs et cibles</summary>
+    <div class="carte-contenu">
+      <p><b>Vecteurs</b> — le contact direct, l'<b>air</b> (aérosols), l'<b>eau</b>. Le transport est favorisé par la petite taille, la légèreté, la facilité de dissémination et la résistance aux conditions défavorables.</p>
+      <p><b>Cibles</b> — deux familles :</p>
+      <ul>
+        <li>celles qui <i>permettent la multiplication</i> : organisme humain, milieux de culture stériles, produits alimentaires. Ici un <b>seul</b> microorganisme suffit à tout compromettre.</li>
+        <li>celles qui sont <i>simplement en contact</i> : paillasses, mains, poignées, robinets. Elles deviennent des sources secondaires.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>Le triangle de la contamination</h3>
+  <p>Pour qu'il y ait contamination, les trois sommets doivent être reliés. <b>Couper un seul côté suffit</b>. Clique sur un côté pour le rompre et voir la mesure correspondante.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle de la contamination interactif">
+      <!-- cotes -->
+      <line id="cote-sv" class="tri-cote" data-c="sv" x1="280" y1="55" x2="90"  y2="235" stroke="#B3261E" stroke-width="6" stroke-linecap="round"/>
+      <line id="cote-vc" class="tri-cote" data-c="vc" x1="90"  y1="235" x2="470" y2="235" stroke="#B3261E" stroke-width="6" stroke-linecap="round"/>
+      <line id="cote-sc" class="tri-cote" data-c="sc" x1="470" y1="235" x2="280" y2="55" stroke="#B3261E" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- sommets -->
+      <circle cx="280" cy="55"  r="34" fill="#1A478A"/>
+      <circle cx="90"  cy="235" r="34" fill="#8A5A00"/>
+      <circle cx="470" cy="235" r="34" fill="#1E6B3C"/>
+
+      <g font-family="'Segoe UI',sans-serif" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">
+        <text x="280" y="59">SOURCE</text>
+        <text x="90"  y="239">VECTEUR</text>
+        <text x="470" y="239">CIBLE</text>
+      </g>
+      <g font-family="'Segoe UI',sans-serif" fill="#5A6472" font-size="11" text-anchor="middle">
+        <text x="280" y="14">culture, mains, sol,</text>
+        <text x="280" y="28">flore commensale</text>
+        <text x="90"  y="289">air, eau, contact</text>
+        <text x="470" y="289">milieu stérile, toi</text>
+      </g>
+      <text x="280" y="160" font-family="'Segoe UI',sans-serif" fill="#5A6472" font-size="11" text-anchor="middle" font-style="italic">clique un côté rouge</text>
+    </svg>
+  </figure>
+  <div id="tri-info">Aucun côté rompu : la contamination a lieu.</div>
+
+  <div class="activite">
+    <h3>Activité 4 — L'enquête <span class="tag">raisonnement</span></h3>
+    <div class="act-body">
+      <p style="margin-top:0"><b>Scénario.</b> Lundi, tu ensemences une culture pure de <i class="sci">E. coli</i> en bouillon. Vendredi, la culture présente un trouble anormal et deux morphologies de colonies après repiquage.</p>
+      <p><b>Suspects :</b></p>
+      <ul>
+        <li>Étudiant A : a toussé au-dessus de la paillasse mardi</li>
+        <li>Paillasse B : non désinfectée mercredi</li>
+        <li>Pipette C : cône réutilisé jeudi</li>
+        <li>Incubateur D : porte mal fermée toute la semaine</li>
+      </ul>
+      <p>Pour chaque suspect, identifie la <b>source</b>, le <b>vecteur</b> et dis si la <b>cible</b> était réellement atteignable. Puis désigne le coupable le plus probable — et justifie.</p>
+      <details class="corrige">
+        <summary>Éléments de correction</summary>
+        <div class="corrige-txt">
+          <p><b>Étudiant A</b> — source : flore oropharyngée. Vecteur : aérosols. Cible atteignable <i>seulement si le tube était ouvert au moment de la toux</i>. Plausible mais conditionnel.</p>
+          <p><b>Paillasse B</b> — source secondaire, faible charge si elle a été désinfectée lundi. Le vecteur serait un contact indirect (poser un bouchon). Possible, mais ce n'est pas la paillasse qui contamine : c'est le geste.</p>
+          <p><b>Pipette C</b> — <b>contact direct</b> entre une source (le cône déjà utilisé, chargé) et la cible (le milieu stérile). Aucun vecteur intermédiaire nécessaire, aucune condition à remplir. C'est le suspect le plus probable : il court-circuite le triangle.</p>
+          <p><b>Incubateur D</b> — l'air de l'incubateur est un vecteur, mais le tube est bouché. Faible.</p>
+          <p><b>Conclusion.</b> C. La règle générale : <i>un contact direct source→cible est toujours plus probable qu'une contamination aéroportée nécessitant une fenêtre d'ouverture</i>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>Check-list anti-contamination</h3>
+  <p>À dérouler mentalement avant chaque manipulation. Coche pour t'entraîner.</p>
+  <div class="cl-col">
+    <div>
+      <h4>Avant</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="a1"><label for="a1">Désinfecter la paillasse</label></li>
+        <li><input type="checkbox" id="a2"><label for="a2">Se laver / désinfecter les mains</label></li>
+        <li><input type="checkbox" id="a3"><label for="a3">Blouse fermée, cheveux attachés</label></li>
+        <li><input type="checkbox" id="a4"><label for="a4">Allumer le bec Bunsen</label></li>
+        <li><input type="checkbox" id="a5"><label for="a5">Étiqueter les tubes avant, pas après</label></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pendant</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="b1"><label for="b1">Rester dans la zone stérile (≈20 cm)</label></li>
+        <li><input type="checkbox" id="b2"><label for="b2">Flamber le col des tubes</label></li>
+        <li><input type="checkbox" id="b3"><label for="b3">Ne jamais poser un bouchon</label></li>
+        <li><input type="checkbox" id="b4"><label for="b4">Ouvrir les tubes le moins longtemps possible</label></li>
+        <li><input type="checkbox" id="b5"><label for="b5">Un cône = un prélèvement</label></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Après</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Décontaminer le matériel réutilisable</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Évacuer les déchets en DASRI</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Nettoyer la paillasse</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Se laver les mains</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box alerte">
+    <span class="label">Principe de précaution</span>
+    <p>Toute source de contamination doit être considérée comme <b>potentiellement pathogène</b> tant que la preuve du contraire n'est pas faite. Ce n'est pas une posture excessive : c'est la seule qui protège quand on ne sait pas encore ce qu'on manipule.</p>
+  </div>
+</section>
+
+<!-- ================= CULTURE PURE ================= -->
+<section id="culture">
+  <h2><span class="num">4</span>La culture pure, seul matériel de travail</h2>
+
+  <p>Deux verrous, dans cet ordre, et jamais l'inverse :</p>
+
+  <div class="box rappel">
+    <span class="label">La chaîne obligatoire</span>
+    <p style="text-align:center;font-weight:600;font-size:1.02rem;color:var(--bleu-fonce)">
+      Population hétérogène &nbsp;→&nbsp; <b style="color:var(--rouge)">ISOLER</b> (critère de pureté) &nbsp;→&nbsp; <b style="color:var(--vert)">AMPLIFIER</b> (obtention de la culture) &nbsp;→&nbsp; souche exploitable
+    </p>
+  </div>
+
+  <h3>Pourquoi l'isolement sur gélose fonctionne</h3>
+  <p>Le milieu gélosé exploite deux propriétés simultanées :</p>
+  <ol>
+    <li>les cellules déposées <b>ne se déplacent pas</b> (la gélose empêche pratiquement toute diffusion) ;</li>
+    <li>chaque cellule isolée se multiplie <b>sur place</b>, formant une population homogène — un <b>clone</b> — visible sous forme de <b>colonie</b>.</li>
+  </ol>
+  <p>La séparation des cellules s'obtient par <b>épuisement progressif</b> : on frotte l'öse à la surface de la gélose, la charge microbienne diminue cadran après cadran, et l'on finit par déposer les cellules une par une.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isolement par quadrants sur gélose">
+      <circle cx="120" cy="125" r="100" fill="#F4F6F8" stroke="#D8DEE6" stroke-width="2"/>
+      <line x1="120" y1="25" x2="120" y2="225" stroke="#D8DEE6" stroke-width="1"/>
+      <line x1="20" y1="125" x2="220" y2="125" stroke="#D8DEE6" stroke-width="1"/>
+      <g font-family="'Segoe UI',sans-serif" font-size="11" fill="#5A6472" font-weight="700">
+        <text x="55" y="60">C1</text><text x="170" y="60">C2</text>
+        <text x="55" y="200">C4</text><text x="170" y="200">C3</text>
+      </g>
+      <!-- stries C1 dense -->
+      <g stroke="#B3261E" stroke-width="1.6" fill="none" opacity=".8">
+        <path d="M40 55 L105 45 M42 68 L106 58 M44 81 L107 71 M46 94 L108 84"/>
+      </g>
+      <!-- C2 -->
+      <g stroke="#8A5A00" stroke-width="1.4" fill="none" opacity=".8">
+        <path d="M130 50 L195 68 M132 63 L196 81 M134 76 L197 94"/>
+      </g>
+      <!-- C3 -->
+      <g stroke="#1A478A" stroke-width="1.2" fill="none" opacity=".75">
+        <path d="M133 160 L196 148 M135 175 L197 165"/>
+      </g>
+      <!-- C4 colonies isolees -->
+      <g fill="#1E6B3C">
+        <circle cx="52" cy="155" r="4"/><circle cx="72" cy="178" r="4.5"/><circle cx="48" cy="190" r="3.5"/>
+        <circle cx="95" cy="163" r="4"/><circle cx="88" cy="197" r="4"/><circle cx="63" cy="205" r="3.5"/>
+      </g>
+      <g font-family="'Segoe UI',sans-serif" font-size="12" fill="#1B222C">
+        <text x="245" y="55" font-weight="700" fill="#B3261E">C1 — dépôt</text>
+        <text x="245" y="72" font-size="11" fill="#5A6472">charge maximale, tapis confluent</text>
+        <text x="245" y="103" font-weight="700" fill="#8A5A00">C2 / C3 — épuisement</text>
+        <text x="245" y="120" font-size="11" fill="#5A6472">öse flambée entre chaque cadran</text>
+        <text x="245" y="151" font-weight="700" fill="#1A478A">la charge chute</text>
+        <text x="245" y="182" font-weight="700" fill="#1E6B3C">C4 — colonies isolées</text>
+        <text x="245" y="199" font-size="11" fill="#5A6472">une cellule → une colonie → un clone</text>
+        <text x="245" y="216" font-size="11" fill="#5A6472">c'est là qu'on repique</text>
+      </g>
+    </svg>
+    <figcaption>Isolement par quadrants. Le flambage de l'öse entre chaque cadran est ce qui crée l'épuisement — l'oublier ruine la manipulation.</figcaption>
+  </figure>
+
+  <div class="box note">
+    <span class="label">Nuance importante</span>
+    <p>On lit parfois que « chaque cadran dilue par 10, donc 4 cadrans = 10⁴ ». C'est <b>faux comme raisonnement</b> : l'épuisement n'est pas une dilution en série calibrée. Le facteur réel varie énormément (10 à 100 par cadran) selon la charge initiale, le flambage, la pression sur l'öse. Retiens le <b>principe</b> — la charge décroît de cadran en cadran — pas un chiffre. Quand il faut un facteur maîtrisé, on fait une <b>dilution en série en milieu liquide</b>, pas un isolement.</p>
+  </div>
+
+  <h3>Vocabulaire — 5 mots, à connaître sans hésiter</h3>
+  <p>Clique pour retourner la carte.</p>
+  <div class="flash" id="flash"></div>
+
+  <div class="activite">
+    <h3>Activité 5 — Le protocole express <span class="tag">restitution</span></h3>
+    <div class="act-body">
+      <p style="margin-top:0">On te confie un prélèvement de sol. Objectif : obtenir une souche pure exploitable. Remets les étapes dans l'ordre en indiquant le numéro (1 à 5) devant chacune.</p>
+      <div id="ordre"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAXONOMIE ================= -->
+<section id="taxo">
+  <h2><span class="num">5</span>Classer et identifier</h2>
+
+  <details class="carte" open>
+    <summary>Les quatre mots de la taxonomie</summary>
+    <div class="carte-contenu">
+      <p><b>Taxonomie</b> — la science des classifications. Elle englobe les trois suivants.</p>
+      <p><b>Classification</b> — ranger les organismes dans des groupes (taxa) sur la base de similitudes de propriétés.</p>
+      <p><b>Nomenclature</b> — attribuer des noms à ces groupes, selon des codes internationaux.</p>
+      <p><b>Identification</b> — déterminer à quel groupe déjà défini appartient un microorganisme nouvellement isolé.</p>
+      <p style="color:var(--rouge)"><b>Ne les confonds pas.</b> Classer, c'est construire les cases. Identifier, c'est ranger un inconnu dans une case existante. Les questions d'examen jouent sur cette distinction.</p>
+    </div>
+  </details>
+
+  <details class="carte">
+    <summary>Pourquoi classer ? Deux raisons, pas une</summary>
+    <div class="carte-contenu">
+      <p><b>1. Retrouver l'information.</b> Sans classification, chaque étude repartirait de zéro. On estime que seules ~3 % des espèces bactériennes sont connues : la classification est ce qui permet de capitaliser.</p>
+      <p><b>2. Déduire des propriétés.</b> Identifier une souche, c'est prédire son caractère pathogène, ses exigences culturales, ses propriétés d'intérêt biotechnologique, sa sensibilité aux antibiotiques et aux agents de destruction.</p>
+    </div>
+  </details>
+
+  <details class="carte">
+    <summary>Sur quoi classe-t-on ? Le critère de choix des propriétés</summary>
+    <div class="carte-contenu">
+      <p>Une propriété n'est utilisable en taxonomie que si elle est :</p>
+      <ul>
+        <li><b>consensuelle</b> — partagée par tous les membres du groupe ;</li>
+        <li><b>stable</b> — non susceptible de disparaître ou de muter facilement.</li>
+      </ul>
+      <p>C'est pourquoi une propriété portée par un plasmide (résistance à un antibiotique, par exemple) est un mauvais critère taxonomique : elle se perd et se transmet horizontalement.</p>
+      <p><b>Chez les Eucaryotes</b> (sauf les levures) : la morphologie suffit souvent.<br>
+      <b>Chez les Procaryotes et les levures</b> : l'observation ne suffit jamais. Il faut des caractères <b>biochimiques</b>, <b>physiologiques</b>, <b>génétiques</b> (séquences d'ADN) ou <b>antigéniques</b>.</p>
+      <p>Dans tous les cas, l'observation microscopique <b>oriente</b> — elle donne le rang élevé (ordre, famille) et économise des expériences.</p>
+    </div>
+  </details>
+
+  <h3>Nomenclature binominale — les règles</h3>
+  <div class="box essentiel">
+    <span class="label">À appliquer sans faute</span>
+    <ul style="margin-bottom:0">
+      <li>Le nom d'espèce est <b>toujours précédé du nom de genre</b>.</li>
+      <li><b>Genre</b> : italique, initiale <b>majuscule</b>.</li>
+      <li><b>Espèce</b> (épithète) : italique, <b>tout en minuscules</b>.</li>
+      <li>Exemple correct : <i class="sci">Staphylococcus aureus</i>. Abréviation après première mention : <i class="sci">S. aureus</i>.</li>
+      <li>Une <b>souche type</b> porte les caractères majoritairement communs à tous les membres de l'espèce — c'est la référence.</li>
+    </ul>
+  </div>
+
+  <div class="activite">
+    <h3>Activité 6 — Corriger la nomenclature <span class="tag">5 items</span></h3>
+    <div class="act-body">
+      <p style="margin-top:0">Chaque écriture ci-dessous contient au moins une faute (ou aucune). Dis ce qui cloche.</p>
+      <div id="nomen"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <h2><span class="num">6</span>Es-tu prêt pour le TP ?</h2>
+  <p>Dix questions. Elles balaient tout le chapitre. En dessous de 7/10, relis la matrice de la partie 1 avant d'aller au laboratoire.</p>
+
+  <div class="activite">
+    <h3>Quiz final <span class="tag">10 questions</span></h3>
+    <div class="act-body">
+      <div id="quizbox"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="quiz-reset">Recommencer le quiz</button>
+      </div>
+      <div id="quiz-res" style="display:none;margin-top:1.2rem;padding:1rem 1.2rem;border-radius:8px;font-weight:600"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMO ================= -->
+<section id="memo">
+  <h2><span class="num">7</span>Fiche mémo</h2>
+
+  <div class="memo">
+    <h3>Les trois règles d'or du microbiologiste</h3>
+
+    <div class="regle">
+      <b>RÈGLE 1</b>
+      <p style="margin:.4rem 0 0"><b>Invisible, mais partout.</b> Tu ne verras jamais le contaminant arriver. Travaille comme si chaque surface, chaque cône, chaque doigt en portait — parce que c'est le cas.</p>
+    </div>
+
+    <div class="regle">
+      <b>RÈGLE 2</b>
+      <p style="margin:.4rem 0 0"><b>Cultiver pour voir.</b> Une cellule est indétectable. Une colonie de 10⁸ cellules se voit à l'œil nu. Entre les deux, il y a une nuit d'incubation — et c'est tout le métier.</p>
+    </div>
+
+    <div class="regle">
+      <b>RÈGLE 3</b>
+      <p style="margin:.4rem 0 0"><b>Pur ou rien.</b> Un résultat obtenu sur un mélange ne vaut rien. Isole d'abord, amplifie ensuite, conclus enfin. Jamais dans un autre ordre.</p>
+    </div>
+
+    <hr style="margin:1.4rem 0;border:none;border-top:1px solid var(--bord)">
+
+    <p style="text-align:center;font-size:.9rem;color:var(--gris)">
+      <b>La question qui revient toujours :</b><br>
+      « <i>Quelle caractéristique impose cette contrainte ?</i> » — sache remonter la matrice dans les deux sens.
+    </p>
+
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" onclick="window.print()">Imprimer cette fiche</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Chapitre 1 — Le monde microbien · BTS Biotechnologies Recherche et Production · Lycée Simone Weil, Le Puy-en-Velay</p>
+  <p>Cette page complète le cours papier. Elle ne le remplace pas.</p>
+</footer>
+
+</main>
+
+<div id="score-bar">
+  <span>Progression</span>
+  <span class="prog"><i id="prog-i"></i></span>
+  <span><b id="prog-n">0</b> / <b id="prog-t">0</b> réussi(s)</span>
+</div>
+
+<script>
+/* ============ MOTEUR DE SCORE ============ */
+const S = { total: 0, ok: new Set() };
+function declare(n){ S.total += n; document.getElementById('prog-t').textContent = S.total; }
+function win(id){
+  if(S.ok.has(id)) return;
+  S.ok.add(id);
+  document.getElementById('prog-n').textContent = S.ok.size;
+  document.getElementById('prog-i').style.width = (S.ok.size / S.total * 100) + '%';
+}
+
+/* ============ ACTIVITE 1 — VRAI/FAUX ============ */
+const VF = [
+  { t:"La plupart des bactéries mesurent entre 0,5 et 5 µm.", r:true,
+    j:"Ordre de grandeur à connaître. <i>E. coli</i> fait environ 1 × 2 µm. C'est ce qui impose le microscope optique à l'immersion (×100)." },
+  { t:"Les virus sont des cellules très petites.", r:false,
+    j:"Un virus n'est pas une cellule : pas de membrane plasmique fonctionnelle, pas de ribosomes, pas de métabolisme propre. C'est une particule inerte hors de son hôte. Et sa taille (20–300 nm) le place sous la limite de résolution du microscope optique : il faut un microscope électronique." },
+  { t:"Tous les microorganismes sont pathogènes.", r:false,
+    j:"Faux, et c'est même une minorité. Mais attention au piège inverse : le principe de précaution impose de les traiter <i>comme si</i> ils l'étaient tant qu'on ne les a pas identifiés." },
+  { t:"On peut travailler sur une seule cellule bactérienne au labo de BTS.", r:false,
+    j:"Une cellule isolée est introuvable et inexploitable — même au microscope. On travaille toujours sur une <b>population</b>, donc sur une culture. C'est la première contrainte du métier." }
+];
+(function(){
+  const box = document.getElementById('vf');
+  declare(VF.length);
+  VF.forEach((q,i)=>{
+    const d = document.createElement('div'); d.className='q';
+    d.innerHTML = `<div class="q-txt"><span class="qn">${i+1}.</span><span>${q.t}</span></div>
+      <div class="opts">
+        <button class="opt" data-v="1">Vrai</button>
+        <button class="opt" data-v="0">Faux</button>
+      </div>
+      <div class="feedback"><b></b><span>${q.j}</span></div>`;
+    const fb = d.querySelector('.feedback');
+    d.querySelectorAll('button.opt').forEach(b=>{
+      b.onclick = ()=>{
+        const rep = b.dataset.v === '1';
+        const bon = rep === q.r;
+        d.querySelectorAll('button.opt').forEach(x=>{
+          x.disabled = true;
+          const v = x.dataset.v==='1';
+          x.classList.add(v===q.r ? 'juste' : 'faux');
+        });
+        fb.classList.add('show', bon?'ok':'ko');
+        fb.querySelector('b').textContent = bon ? '✓ Exact.' : '✗ Non — la bonne réponse est ' + (q.r?'VRAI':'FAUX') + '.';
+        if(bon) win('vf'+i);
+      };
+    });
+    box.appendChild(d);
+  });
+})();
+
+/* ============ ACTIVITE 2 — SPOT THE PROBLEM ============ */
+const CARAC = ["Taille microscopique","Légèreté / dissémination","Omniprésence","Multiplication rapide","Vie en communautés mixtes","Organisation rudimentaire","Risque pathogène"];
+const SPOT = [
+  { s:"Un étudiant éternue au-dessus de boîtes de Petri ouvertes.", r:1,
+    j:"La légèreté permet le transport par aérosols. La flore oropharyngée devient source, l'air est le vecteur." },
+  { s:"Après repiquage, la boîte présente trois morphologies de colonies différentes.", r:4,
+    j:"Les microorganismes vivent naturellement en mélange. Sans isolement préalable, tu ne travailles pas sur une souche." },
+  { s:"Deux bactéries apparaissent rondes et identiques au microscope, mais l'une est pathogène.", r:5,
+    j:"L'organisation rudimentaire rend la morphologie non discriminante. Il faut des tests biochimiques, génétiques ou antigéniques." },
+  { s:"Un tube ensemencé le soir est totalement trouble le lendemain matin.", r:3,
+    j:"Multiplication rapide : à G = 20 min, une cellule dépasse 10⁹ en une nuit. C'est aussi pourquoi une contamination minime devient catastrophique en quelques heures." },
+  { s:"Impossible de prélever à la pince la bactérie que l'on veut étudier.", r:0,
+    j:"La taille microscopique interdit toute manipulation individuelle. On amplifie d'abord, on manipule une population ensuite." },
+  { s:"Un flacon de milieu stérile laissé ouvert 10 minutes développe un voile.", r:2,
+    j:"Omniprésence : l'air ambiant du laboratoire contient en permanence des microorganismes viables. Aucun endroit n'est vierge." }
+];
+(function(){
+  const box = document.getElementById('spot');
+  declare(SPOT.length);
+  SPOT.forEach((q,i)=>{
+    const d = document.createElement('div'); d.className='q';
+    let opts = '<option value="-1">— choisir —</option>';
+    CARAC.forEach((c,j)=> opts += `<option value="${j}">${c}</option>`);
+    d.innerHTML = `<div class="q-txt"><span class="qn">${i+1}.</span><span>${q.s}</span></div>
+      <select class="sel">${opts}</select>
+      <div class="feedback"><b></b><span>${q.j}</span></div>`;
+    const sel = d.querySelector('select'), fb = d.querySelector('.feedback');
+    sel.onchange = ()=>{
+      const v = parseInt(sel.value);
+      if(v < 0) return;
+      const bon = v === q.r;
+      sel.classList.remove('juste','faux');
+      sel.classList.add(bon?'juste':'faux');
+      if(bon){
+        sel.disabled = true;
+        fb.classList.add('show','ok'); fb.classList.remove('ko');
+        fb.querySelector('b').textContent = '✓ Exact.';
+        win('sp'+i);
+      } else {
+        fb.classList.add('show','ko'); fb.classList.remove('ok');
+        fb.querySelector('b').textContent = '✗ Non. Réessaie — relis la matrice.';
+        fb.querySelector('span').style.display = 'none';
+        setTimeout(()=>{ fb.querySelector('span').style.display=''; }, 0);
+      }
+    };
+    box.appendChild(d);
+  });
+})();
+
+/* ============ ECHELLE INTERACTIVE ============ */
+const ECH = {
+  atome: ["Atome","≈ 0,1 nm","Aucun microscope classique. On y accède par diffraction des rayons X ou microscopie à effet tunnel."],
+  prot:  ["Protéine globulaire","5 – 10 nm","Sous toutes les limites optiques. Cristallographie, cryo-microscopie électronique."],
+  virus: ["Virus","20 – 300 nm","<b>Microscope électronique obligatoire.</b> Un virus de 100 nm est deux fois plus petit que la limite de résolution du microscope optique (0,2 µm) : il restera invisible quel que soit le grossissement."],
+  bact:  ["Bactérie","0,5 – 5 µm","<b>Microscope optique ×100 à immersion.</b> On est juste au-dessus de la limite de résolution : c'est pour cela qu'il faut l'huile et le condenseur bien réglé."],
+  lev:   ["Levure","5 – 10 µm","<b>Microscope optique ×40</b> suffit. Une levure fait environ 5 fois la taille d'<i>E. coli</i> — c'est visible dès qu'on sait quoi chercher."],
+  euc:   ["Cellule eucaryote animale","10 – 100 µm","<b>Microscope optique ×10 à ×40.</b> Les plus grosses approchent la limite de l'œil nu (≈ 40 µm), mais on ne distingue rien de leur structure sans objectif."]
+};
+document.querySelectorAll('.echelle-item').forEach(g=>{
+  g.onclick = ()=>{
+    const d = ECH[g.dataset.k];
+    document.getElementById('echelle-info').innerHTML =
+      `<b style="color:var(--bleu)">${d[0]} — ${d[1]}</b><br>${d[2]}`;
+  };
+});
+
+/* ============ CALCULATEUR GENERATIONS ============ */
+document.getElementById('c-go').onclick = ()=>{
+  const n0 = parseFloat(document.getElementById('c-n0').value);
+  const n  = parseFloat(document.getElementById('c-n').value);
+  const g  = parseFloat(document.getElementById('c-g').value);
+  const out = document.getElementById('c-res'), det = document.getElementById('c-det');
+  if(!(n0>0 && n>n0 && g>0)){ out.textContent='—'; det.textContent='Vérifie tes valeurs : N doit être supérieur à N₀.'; return; }
+  const gen = Math.log(n/n0)/Math.log(2);
+  const min = gen*g;
+  const h = Math.floor(min/60), m = Math.round(min%60);
+  out.textContent = h + ' h ' + String(m).padStart(2,'0');
+  det.innerHTML = `n = log₂(${n.toExponential(0).replace('e+','×10')} / ${n0}) ≈ <b>${gen.toFixed(1)} générations</b> · t = ${gen.toFixed(1)} × ${g} min ≈ ${Math.round(min)} min`;
+  win('calc');
+};
+declare(1);
+
+/* ============ TRIANGLE ============ */
+const TRI = {
+  sv: ["Lien SOURCE → VECTEUR rompu","Tu empêches le contaminant de quitter sa source. Concrètement : <b>confiner</b> (poste de sécurité microbiologique, tube bouché, sachet), ou <b>détruire la source</b> (autoclave, désinfection de la paillasse, incinération des déchets)."],
+  vc: ["Lien VECTEUR → CIBLE rompu","Tu protèges la cible du transporteur. Concrètement : <b>flux d'air stérile</b> autour du bec Bunsen, filtration de l'air, gants et masque, boîte ouverte le moins longtemps possible, flambage du col des tubes."],
+  sc: ["Lien SOURCE → CIBLE rompu","Tu supprimes le <b>contact direct</b>. Concrètement : usage unique des cônes et öses, ne jamais poser un bouchon sur la paillasse, ne jamais toucher l'intérieur d'un récipient stérile."]
+};
+const coupes = new Set();
+document.querySelectorAll('.tri-cote').forEach(l=>{
+  l.onclick = ()=>{
+    const c = l.dataset.c;
+    const info = document.getElementById('tri-info');
+    if(coupes.has(c)){
+      coupes.delete(c); l.classList.remove('coupe');
+    } else {
+      coupes.add(c); l.classList.add('coupe');
+    }
+    if(coupes.size === 0){
+      info.className = '';
+      info.innerHTML = "Aucun côté rompu : la contamination a lieu.";
+      return;
+    }
+    const d = TRI[c];
+    let html = `<b style="color:var(--vert)">${d[0]}</b><br>${d[1]}`;
+    if(coupes.size >= 1){
+      html += `<br><br><b style="color:var(--vert)">✓ La contamination est empêchée.</b> Un seul côté rompu suffit — les trois sommets ne sont plus reliés. En pratique on en coupe plusieurs, par redondance : si un geste échoue, un autre rattrape.`;
+      info.className = 'win';
+      win('tri');
+    }
+    info.innerHTML = html;
+  };
+});
+declare(1);
+
+/* ============ FLASHCARDS ============ */
+const FC = [
+  ["Souche","Ensemble des descendants issus de l'isolement d'<b>une seule colonie</b>. C'est le matériel de travail du microbiologiste. <i>Strain</i> en anglais."],
+  ["Culture pure","Population dans laquelle tous les individus appartiennent à la <b>même espèce</b> et sont issus d'un <b>même clone</b>."],
+  ["Clone","Ensemble de cellules <b>génétiquement identiques</b>, issues d'une cellule mère unique par divisions successives."],
+  ["Colonie","Amas <b>visible à l'œil nu</b> sur milieu solide, formé par la multiplication sur place d'une cellule unique. Ordre de 10⁸–10⁹ cellules."],
+  ["Asepsie","Ensemble des mesures visant à <b>empêcher l'apport</b> de microorganismes. À distinguer de l'antisepsie (détruire ceux déjà présents sur un tissu vivant)."]
+];
+(function(){
+  const box = document.getElementById('flash');
+  FC.forEach(([f,b])=>{
+    const d = document.createElement('div'); d.className='fc';
+    d.innerHTML = `<div class="fc-in"><div class="fc-f">${f}</div><div class="fc-b">${b}</div></div>`;
+    d.onclick = ()=> d.classList.toggle('flip');
+    box.appendChild(d);
+  });
+})();
+
+/* ============ ACTIVITE 5 — ORDRE ============ */
+const ORDRE = [
+  { t:"Amplifier la colonie choisie en milieu liquide stérile pour disposer de matériel quantitatif.", r:4 },
+  { t:"Mettre en suspension le prélèvement de sol dans un diluant stérile.", r:1 },
+  { t:"Repiquer une colonie bien isolée du dernier cadran.", r:3 },
+  { t:"Réaliser un isolement par quadrants sur milieu gélosé, öse flambée entre chaque cadran.", r:2 },
+  { t:"Vérifier la pureté de la culture obtenue (repiquage de contrôle, observation microscopique).", r:5 }
+];
+(function(){
+  const box = document.getElementById('ordre');
+  declare(1);
+  ORDRE.forEach((q,i)=>{
+    const d = document.createElement('div'); d.className='q';
+    d.innerHTML = `<div class="q-txt" style="align-items:center">
+        <input class="txt" type="number" min="1" max="5" style="width:60px;flex:0 0 auto" data-i="${i}">
+        <span>${q.t}</span></div>`;
+    box.appendChild(d);
+  });
+  const btn = document.createElement('button');
+  btn.className='btn'; btn.textContent='Vérifier l\'ordre'; btn.style.marginTop='.6rem';
+  const fb = document.createElement('div'); fb.className='feedback';
+  btn.onclick = ()=>{
+    let bon = 0;
+    box.querySelectorAll('input.txt').forEach(inp=>{
+      const i = parseInt(inp.dataset.i);
+      const ok = parseInt(inp.value) === ORDRE[i].r;
+      inp.classList.remove('juste','faux');
+      inp.classList.add(ok?'juste':'faux');
+      if(ok) bon++;
+    });
+    fb.classList.add('show');
+    if(bon === ORDRE.length){
+      fb.classList.add('ok'); fb.classList.remove('ko');
+      fb.innerHTML = "<b>✓ Ordre correct.</b> Retiens la logique : on ne peut pas amplifier avant d'avoir isolé, sinon on amplifie le mélange. Et on ne conclut jamais sans avoir vérifié la pureté.";
+      win('ord');
+    } else {
+      fb.classList.add('ko'); fb.classList.remove('ok');
+      fb.innerHTML = `<b>✗ ${bon}/5 correct.</b> Indice : la toute première étape n'est pas l'isolement. Et la dernière n'est pas l'amplification.`;
+    }
+  };
+  box.appendChild(btn); box.appendChild(fb);
+})();
+
+/* ============ ACTIVITE 6 — NOMENCLATURE ============ */
+const NOM = [
+  { e:"<i>staphylococcus aureus</i>", r:1, j:"Le genre prend une majuscule initiale : <i>Staphylococcus aureus</i>." },
+  { e:"<i>Escherichia Coli</i>", r:2, j:"L'épithète d'espèce est <b>toujours en minuscules</b>, même s'il dérive d'un nom propre : <i>Escherichia coli</i>." },
+  { e:"Bacillus subtilis <span style='font-size:.85em;color:var(--gris)'>(écrit en romain, sans italique)</span>", r:3, j:"Le nom scientifique complet doit être en <b>italique</b> (ou souligné si écrit à la main) : <i>Bacillus subtilis</i>." },
+  { e:"<i>Vibrio fischeri</i>", r:0, j:"Rien à corriger. Genre en italique avec majuscule, espèce en italique et minuscules. C'est la forme correcte." },
+  { e:"<i>aureus</i> seul, sans le genre", r:4, j:"L'épithète ne s'emploie jamais seul : il n'a de sens qu'accolé au genre. Plusieurs espèces peuvent porter le même épithète dans des genres différents." }
+];
+const FAUTES = ["Aucune faute","Majuscule manquante au genre","Majuscule en trop à l'espèce","Italique manquante","Genre absent"];
+(function(){
+  const box = document.getElementById('nomen');
+  declare(NOM.length);
+  NOM.forEach((q,i)=>{
+    const d = document.createElement('div'); d.className='q';
+    let opts = '<option value="-1">— choisir —</option>';
+    FAUTES.forEach((f,j)=> opts += `<option value="${j}">${f}</option>`);
+    d.innerHTML = `<div class="q-txt"><span class="qn">${i+1}.</span><span style="font-size:1.05rem">${q.e}</span></div>
+      <select class="sel">${opts}</select>
+      <div class="feedback"><b></b><span>${q.j}</span></div>`;
+    const sel = d.querySelector('select'), fb = d.querySelector('.feedback');
+    sel.onchange = ()=>{
+      const v = parseInt(sel.value); if(v<0) return;
+      const bon = v === q.r;
+      sel.classList.remove('juste','faux'); sel.classList.add(bon?'juste':'faux');
+      fb.classList.add('show'); fb.classList.toggle('ok',bon); fb.classList.toggle('ko',!bon);
+      fb.querySelector('b').textContent = bon ? '✓ Exact.' : '✗ Non.';
+      if(bon){ sel.disabled = true; win('nm'+i); }
+    };
+    box.appendChild(d);
+  });
+})();
+
+/* ============ QUIZ FINAL ============ */
+const QUIZ = [
+  { q:"Pourquoi doit-on cultiver un microorganisme avant de l'étudier ?",
+    o:["Parce qu'il est trop petit pour être manipulé ou détecté individuellement","Parce qu'il meurt en dehors d'un milieu de culture","Parce que la culture le rend non pathogène","Parce que c'est une obligation réglementaire"], r:0,
+    j:"La taille microscopique interdit toute étude individuelle. On amplifie pour passer à l'échelle humaine — on étudie une population, jamais une cellule." },
+  { q:"Une colonie visible sur gélose correspond environ à :",
+    o:["Une centaine de cellules","10⁸ à 10⁹ cellules","Une seule cellule devenue grosse","10⁴ cellules"], r:1,
+    j:"Il faut environ 10⁸ cellules pour dépasser le seuil de visibilité (0,5–1 mm). D'où les ~8 h d'incubation à partir d'une cellule unique." },
+  { q:"Quel instrument permet d'observer un virus ?",
+    o:["Microscope optique ×100 à immersion","Microscope optique ×40","Microscope électronique","La loupe binoculaire"], r:2,
+    j:"Un virus (20–300 nm) est sous la limite de résolution du microscope optique (≈0,2 µm). Aucun grossissement optique ne le rendra visible : c'est un problème de résolution, pas de grossissement." },
+  { q:"Dans le triangle de la contamination, combien de côtés faut-il rompre au minimum ?",
+    o:["Les trois","Deux","Un seul","Aucun, il faut supprimer la source"], r:2,
+    j:"Un seul suffit : les trois sommets ne sont alors plus reliés. En pratique on en coupe plusieurs par redondance, mais la règle logique est celle-là." },
+  { q:"Un cône de pipette réutilisé contamine un milieu stérile. Quel élément du triangle est court-circuité ?",
+    o:["Le vecteur : c'est un contact direct source → cible","La source, qui devient cible","La cible, qui devient vecteur","Aucun : ce n'est pas une contamination"], r:0,
+    j:"Le contact direct supprime le besoin d'un vecteur intermédiaire. C'est ce qui en fait le mode de contamination le plus efficace — et le plus fréquent au labo." },
+  { q:"Pourquoi la morphologie ne suffit-elle pas à identifier une bactérie ?",
+    o:["Parce que les bactéries changent de forme","Parce que leur organisation rudimentaire rend les formes peu discriminantes","Parce que le microscope déforme l'image","Parce que la coloration masque la forme"], r:1,
+    j:"Peu différenciées, les bactéries se ressemblent toutes. On complète par des caractères biochimiques, génétiques ou antigéniques. L'observation ne fait qu'<i>orienter</i>." },
+  { q:"Quelle est la bonne écriture ?",
+    o:["<i>Escherichia Coli</i>","<i>escherichia coli</i>","<i>Escherichia coli</i>","Escherichia coli (sans italique)"], r:2,
+    j:"Genre : italique + majuscule. Espèce : italique + minuscules. Aucune exception." },
+  { q:"Une propriété portée par un plasmide est-elle un bon critère taxonomique ?",
+    o:["Oui, elle est facile à tester","Non, elle n'est ni stable ni consensuelle","Oui, si elle est présente chez toutes les souches testées","Cela dépend du plasmide"], r:1,
+    j:"Un plasmide se perd et se transmet horizontalement. Un critère taxonomique doit être <b>stable</b> et <b>consensuel</b> — la résistance à un antibiotique ne l'est pas." },
+  { q:"L'isolement par quadrants repose sur :",
+    o:["Une dilution calibrée d'un facteur 10 par cadran","Un épuisement progressif de la charge, non calibré","Une centrifugation différentielle","Une sélection par antibiotique"], r:1,
+    j:"L'épuisement n'est pas une dilution en série. Le facteur varie selon la charge initiale et le flambage. Quand il faut un facteur maîtrisé, on fait une dilution en milieu liquide." },
+  { q:"Contamination et infection, c'est :",
+    o:["La même chose","L'infection est une contamination de l'homme qui s'exprime par une maladie","La contamination concerne l'homme, l'infection le matériel","L'infection précède la contamination"], r:1,
+    j:"Toute infection est une contamination. L'inverse est faux : on peut être contaminé sans être malade (portage asymptomatique)." }
+];
+let quizRep = 0;
+function buildQuiz(){
+  const box = document.getElementById('quizbox');
+  box.innerHTML = ''; quizRep = 0;
+  document.getElementById('quiz-res').style.display = 'none';
+  QUIZ.forEach((q,i)=>{
+    const d = document.createElement('div'); d.className='q';
+    let html = `<div class="q-txt"><span class="qn">${i+1}.</span><span>${q.q}</span></div><div class="opts" style="flex-direction:column;align-items:stretch">`;
+    q.o.forEach((o,j)=> html += `<button class="opt" style="text-align:left;border-radius:8px" data-j="${j}">${o}</button>`);
+    html += `</div><div class="feedback"><b></b><span>${q.j}</span></div>`;
+    d.innerHTML = html;
+    const fb = d.querySelector('.feedback');
+    d.querySelectorAll('button.opt').forEach(b=>{
+      b.onclick = ()=>{
+        const bon = parseInt(b.dataset.j) === q.r;
+        d.querySelectorAll('button.opt').forEach(x=>{
+          x.disabled = true;
+          if(parseInt(x.dataset.j) === q.r) x.classList.add('juste');
+          else if(x === b) x.classList.add('faux');
+        });
+        fb.classList.add('show', bon?'ok':'ko');
+        fb.querySelector('b').textContent = bon ? '✓ Exact.' : '✗ Non.';
+        if(bon) win('qz'+i);
+        quizRep++;
+        if(quizRep === QUIZ.length) finQuiz();
+      };
+    });
+    box.appendChild(d);
+  });
+}
+function finQuiz(){
+  let n = 0;
+  QUIZ.forEach((q,i)=>{ if(S.ok.has('qz'+i)) n++; });
+  const r = document.getElementById('quiz-res');
+  r.style.display = 'block';
+  if(n >= 8){ r.style.background='var(--vert-clair)'; r.style.color='var(--vert)';
+    r.innerHTML = `<b>${n}/10 — tu es prêt.</b> Passe au TP.`; }
+  else if(n >= 6){ r.style.background='var(--ambre-clair)'; r.style.color='var(--ambre)';
+    r.innerHTML = `<b>${n}/10 — presque.</b> Reprends la matrice de la partie 1 et les définitions de la partie 3 avant le TP.`; }
+  else { r.style.background='var(--rouge-clair)'; r.style.color='var(--rouge)';
+    r.innerHTML = `<b>${n}/10 — insuffisant.</b> Relis le cours papier en entier, puis refais cette page dans l'ordre. Ne vas pas au TP sans avoir compris pourquoi on isole avant d'amplifier.`; }
+}
+declare(QUIZ.length);
+buildQuiz();
+document.getElementById('quiz-reset').onclick = ()=>{
+  QUIZ.forEach((q,i)=> S.ok.delete('qz'+i));
+  document.getElementById('prog-n').textContent = S.ok.size;
+  document.getElementById('prog-i').style.width = (S.ok.size/S.total*100)+'%';
+  buildQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
